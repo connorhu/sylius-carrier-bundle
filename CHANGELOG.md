@@ -4,6 +4,8 @@ A csomag a [SemVer](https://semver.org/lang/hu/) szerint verziózódik. A `0.x` 
 
 ## [Nem kiadott]
 
+## [0.1.3] – 2026-12-15
+
 ### Változott
 
 - A támogatott sor a Sylius 2.2 és 2.3: a 2.3-mal Symfony 8 és DBAL 4 alatt is fut (a bolt Symfony 8-váltásának előkészítése). A CI-mátrix mindkét sort méri, PHP 8.4-en és 8.5-ön.
