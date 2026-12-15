@@ -8,6 +8,7 @@ use CodeConjure\SyliusCarrierBundle\CodeConjureSyliusCarrierBundle;
 use CodeConjure\SyliusCarrierBundle\DependencyInjection\CodeConjureSyliusCarrierExtension;
 use CodeConjure\SyliusCarrierBundle\Form\Extension\CheckoutShipmentTypeExtension;
 use CodeConjure\SyliusCarrierBundle\Form\Extension\SelectShippingTypeExtension;
+use CodeConjure\SyliusCarrierBundle\Tests\Support\ExtensionConfig;
 use CodeConjure\SyliusCarrierBundle\Twig\CarrierExtension;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\CoreBundle\Form\Type\Checkout\ShipmentType;
@@ -50,7 +51,7 @@ final class ContainerCompilationTest extends TestCase
         $container = new ContainerBuilder();
         (new CodeConjureSyliusCarrierExtension())->prepend($container);
 
-        $hooks = $container->getExtensionConfig('sylius_twig_hooks')[0]['hooks'] ?? null;
+        $hooks = ExtensionConfig::of($container, 'sylius_twig_hooks')[0]['hooks'] ?? null;
         self::assertIsArray($hooks);
         $shipmentHook = $hooks['sylius_shop.checkout.select_shipping.content.form.shipments.shipment'] ?? null;
         self::assertIsArray($shipmentHook);
